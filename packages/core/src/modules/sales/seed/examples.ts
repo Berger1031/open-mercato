@@ -164,9 +164,9 @@ const CHANNEL_SEEDS = [
 ] as const
 
 const CUSTOMER_LINKS: CustomerLookup[] = [
-  { key: 'brightside', displayName: 'Brightside Solar' },
-  { key: 'harborview', displayName: 'Harborview Analytics' },
-  { key: 'copperleaf', displayName: 'Copperleaf Design Co.' },
+  { key: 'brightside', displayName: 'Napfény Energia' },
+  { key: 'harborview', displayName: 'Kikötő Analitika' },
+  { key: 'copperleaf', displayName: 'Rézlevél Design' },
 ] as const
 
 const QUOTE_SEEDS: ExampleQuote[] = [
@@ -442,7 +442,7 @@ const ORDER_SEEDS: ExampleOrder[] = [
     addresses: [
       {
         role: 'billing',
-        companyName: 'Harborview Analytics',
+        companyName: 'Kikötő Analitika',
         name: 'Pénzügy – kötelezettségek',
         addressLine1: 'Andrássy út 45. 6. emelet',
         city: 'Budapest',
@@ -452,7 +452,7 @@ const ORDER_SEEDS: ExampleOrder[] = [
       },
       {
         role: 'shipping',
-        companyName: 'Harborview Analytics',
+        companyName: 'Kikötő Analitika',
         name: 'Rakodórámpa',
         addressLine1: 'Soroksári út 164.',
         city: 'Budapest',
@@ -554,7 +554,7 @@ const ORDER_SEEDS: ExampleOrder[] = [
     addresses: [
       {
         role: 'billing',
-        companyName: 'Brightside Solar',
+        companyName: 'Napfény Energia',
         name: 'Pénzügy',
         addressLine1: 'Piac utca 24. 4. emelet',
         city: 'Debrecen',
@@ -564,7 +564,7 @@ const ORDER_SEEDS: ExampleOrder[] = [
       },
       {
         role: 'shipping',
-        companyName: 'Brightside Solar',
+        companyName: 'Napfény Energia',
         name: 'B képzési terem',
         addressLine1: 'Piac utca 24. 4. emelet 410.',
         city: 'Debrecen',

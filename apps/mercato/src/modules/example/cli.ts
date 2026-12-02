@@ -31,7 +31,7 @@ function isoDaysFromNow(days: number, options?: { hour?: number; minute?: number
 
 const EXAMPLE_TODO_SEEDS: TodoSeed[] = [
   {
-    title: 'Review onboarding checklist for Brightside Solar pilot',
+    title: 'Review onboarding checklist for Napfény Energia pilot',
     priority: 4,
     severity: 'medium',
     blocked: false,
@@ -39,7 +39,7 @@ const EXAMPLE_TODO_SEEDS: TodoSeed[] = [
     createdAt: isoDaysFromNow(-12, { hour: 14 }),
   },
   {
-    title: 'Compile ROI dashboard snapshots for Harborview Analytics',
+    title: 'Compile ROI dashboard snapshots for Kikötő Analitika',
     priority: 5,
     severity: 'high',
     blocked: false,

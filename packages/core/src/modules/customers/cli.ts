@@ -210,9 +210,9 @@ function isoDaysFromNow(days: number, options?: { hour?: number; minute?: number
 export const CUSTOMER_EXAMPLES: ExampleCompany[] = [
   {
     slug: 'brightside-solar',
-    displayName: 'Brightside Solar',
-    legalName: 'Brightside Solar Kft.',
-    brandName: 'Brightside Solar',
+    displayName: 'Napfény Energia',
+    legalName: 'Napfény Energia Kft.',
+    brandName: 'Napfény Energia',
     industry: 'Renewable Energy',
     sizeBucket: '51-200',
     domain: 'brightside-solar.hu',
@@ -418,9 +418,9 @@ export const CUSTOMER_EXAMPLES: ExampleCompany[] = [
   },
   {
     slug: 'harborview-analytics',
-    displayName: 'Harborview Analytics',
-    legalName: 'Harborview Analytics Zrt.',
-    brandName: 'Harborview Analytics',
+    displayName: 'Kikötő Analitika',
+    legalName: 'Kikötő Analitika Zrt.',
+    brandName: 'Kikötő Analitika',
     industry: 'Software',
     sizeBucket: '201-500',
     domain: 'harborview-analytics.hu',
@@ -618,9 +618,9 @@ export const CUSTOMER_EXAMPLES: ExampleCompany[] = [
   },
   {
     slug: 'copperleaf-design',
-    displayName: 'Copperleaf Design Co.',
-    legalName: 'Copperleaf Design Bt.',
-    brandName: 'Copperleaf Design',
+    displayName: 'Rézlevél Design',
+    legalName: 'Rézlevél Design Bt.',
+    brandName: 'Rézlevél Design',
     industry: 'Interior Design',
     sizeBucket: '11-50',
     domain: 'copperleaf-design.hu',
