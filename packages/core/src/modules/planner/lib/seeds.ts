@@ -18,15 +18,15 @@ const WEEKEND_WORKING_HOURS: WorkingHours = { startHour: 10, startMinute: 0, end
 
 const AVAILABILITY_RULESET_SEEDS = [
   {
-    name: 'Normal working hours',
-    description: 'Standard working hours: Monday-Friday, 09:00-17:00.',
+    name: 'Normál munkaidő',
+    description: 'Általános munkaidő: hétfőtől péntekig, 09:00–17:00.',
     timezone: DEFAULT_AVAILABILITY_RULESET_TIMEZONE,
     weekdays: [1, 2, 3, 4, 5],
     hours: DEFAULT_WORKING_HOURS,
   },
   {
-    name: 'Weekends',
-    description: 'Weekend availability: Saturday-Sunday, 10:00-14:00.',
+    name: 'Hétvégék',
+    description: 'Hétvégi elérhetőség: szombat–vasárnap, 10:00–14:00.',
     timezone: DEFAULT_AVAILABILITY_RULESET_TIMEZONE,
     weekdays: [0, 6],
     hours: WEEKEND_WORKING_HOURS,
