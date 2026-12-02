@@ -87,11 +87,11 @@ type TaskSeed = {
 type TagSeed = { slug: string; label: string; color: ProjectColorKey }
 
 const DEMO_TAGS: TagSeed[] = [
-  { slug: 'client-call', label: 'Client call', color: 'blue' },
-  { slug: 'development', label: 'Development', color: 'indigo' },
-  { slug: 'bugfix', label: 'Bugfix', color: 'red' },
-  { slug: 'research', label: 'Research', color: 'purple' },
-  { slug: 'internal', label: 'Internal', color: 'slate' },
+  { slug: 'client-call', label: 'Ügyfélhívás', color: 'blue' },
+  { slug: 'development', label: 'Fejlesztés', color: 'indigo' },
+  { slug: 'bugfix', label: 'Hibajavítás', color: 'red' },
+  { slug: 'research', label: 'Kutatás', color: 'purple' },
+  { slug: 'internal', label: 'Belső', color: 'slate' },
 ]
 
 /**
@@ -104,10 +104,10 @@ const DEMO_TAGS: TagSeed[] = [
 const DEMO_PROJECTS: ProjectSeed[] = [
   {
     code: 'APOLLO',
-    name: 'Apollo — Website Redesign',
+    name: 'Apollo — Weboldal újratervezése',
     description:
-      'Full redesign of the public site and booking flow, delivered in three milestones with a fixed launch date.',
-    projectType: 'Fixed scope',
+      'A nyilvános weboldal és a foglalási folyamat teljes újratervezése, három mérföldkőben, rögzített indulási dátummal.',
+    projectType: 'Fix terjedelem',
     color: 'blue',
     status: 'active',
     hourlyRate: 150,
@@ -119,14 +119,14 @@ const DEMO_PROJECTS: ProjectSeed[] = [
     customerIndex: 0,
     startedDaysAgo: 84,
     memberIndexes: [0, 1, 3],
-    memberRoles: ['Project manager', 'Frontend engineer', 'UX designer'],
+    memberRoles: ['Projektmenedzser', 'Frontend fejlesztő', 'UX tervező'],
   },
   {
     code: 'ATLAS',
-    name: 'Atlas — Data Platform Integration',
+    name: 'Atlas — Adatplatform-integráció',
     description:
-      'Ingest pipeline, warehouse modelling and a reporting API against the customer analytics platform.',
-    projectType: 'Time & materials',
+      'Betöltési folyamat, adattárház-modellezés és riport API az ügyfél elemzési platformjához.',
+    projectType: 'Ráfordításalapú elszámolás',
     color: 'emerald',
     status: 'active',
     hourlyRate: 175,
@@ -138,14 +138,14 @@ const DEMO_PROJECTS: ProjectSeed[] = [
     customerIndex: 1,
     startedDaysAgo: 63,
     memberIndexes: [0, 4, 2],
-    memberRoles: ['Tech lead', 'DevOps engineer', 'Product manager'],
+    memberRoles: ['Technikai vezető', 'DevOps mérnök', 'Termékmenedzser'],
   },
   {
     code: 'ORBIT',
-    name: 'Orbit — Support Retainer',
+    name: 'Orbit — Támogatási átalánydíj',
     description:
-      'Monthly retainer covering incident response, small enhancements and a standing weekly check-in call.',
-    projectType: 'Retainer',
+      'Havi átalánydíjas szerződés incidenskezelésre, kisebb fejlesztésekre és egy állandó heti egyeztető hívásra.',
+    projectType: 'Átalánydíj',
     color: 'orange',
     status: 'active',
     hourlyRate: 120,
@@ -157,14 +157,14 @@ const DEMO_PROJECTS: ProjectSeed[] = [
     customerIndex: 2,
     startedDaysAgo: 70,
     memberIndexes: [4, 1],
-    memberRoles: ['Support lead', 'Frontend engineer'],
+    memberRoles: ['Támogatási vezető', 'Frontend fejlesztő'],
   },
   {
     code: 'NOVA',
-    name: 'Nova — ERP Migration Discovery',
+    name: 'Nova — ERP-migráció előkészítése',
     description:
-      'Discovery phase for the ERP migration. Paused while the customer finalises the vendor short-list.',
-    projectType: 'Discovery',
+      'Az ERP-migráció feltáró szakasza. Szünetel, amíg az ügyfél véglegesíti a szállítói rövidlistát.',
+    projectType: 'Feltárás',
     color: 'purple',
     status: 'on_hold',
     hourlyRate: 165,
@@ -176,7 +176,7 @@ const DEMO_PROJECTS: ProjectSeed[] = [
     customerIndex: 0,
     startedDaysAgo: 49,
     memberIndexes: [2, 0],
-    memberRoles: ['Product manager', 'Solution architect'],
+    memberRoles: ['Termékmenedzser', 'Megoldástervező'],
   },
 ]
 
@@ -184,61 +184,61 @@ const DEMO_TASKS: Record<string, TaskSeed[]> = {
   APOLLO: [
     {
       statusSlug: 'done',
-      title: 'Discovery workshop with the client',
-      description: 'Two half-day sessions covering the current booking funnel and the drop-off points.',
+      title: 'Feltáró workshop az ügyféllel',
+      description: 'Két félnapos alkalom a jelenlegi foglalási tölcsérről és a lemorzsolódási pontokról.',
       assigneeIndex: 0,
       tagSlugs: ['client-call', 'research'],
-      comments: ['Recording and notes shared with the client the same afternoon.'],
+      comments: ['A felvételt és a jegyzeteket még aznap délután megosztottuk az ügyféllel.'],
     },
     {
       statusSlug: 'done',
-      title: 'Information architecture and sitemap',
-      description: 'Consolidate 40 pages into 18 and agree the new navigation.',
+      title: 'Információs architektúra és oldaltérkép',
+      description: 'A 40 oldal összevonása 18-ra és az új navigáció egyeztetése.',
       assigneeIndex: 3,
       tagSlugs: ['research'],
     },
     {
       statusSlug: 'in-review',
-      title: 'Design system and component library',
-      description: 'Tokens, typography scale and the twelve components the new pages are built from.',
+      title: 'Design system és komponenskönyvtár',
+      description: 'Tokenek, tipográfiai skála és az a tizenkét komponens, amelyből az új oldalak épülnek.',
       assigneeIndex: 3,
       tagSlugs: ['development'],
-      comments: ['Waiting on brand sign-off for the secondary palette.'],
+      comments: ['A másodlagos színpaletta arculati jóváhagyására várunk.'],
       subtasks: [
-        { statusSlug: 'done', title: 'Colour and typography tokens', assigneeIndex: 3 },
-        { statusSlug: 'in-review', title: 'Form and input components', assigneeIndex: 1 },
+        { statusSlug: 'done', title: 'Szín- és tipográfiai tokenek', assigneeIndex: 3 },
+        { statusSlug: 'in-review', title: 'Űrlap- és beviteli komponensek', assigneeIndex: 1 },
       ],
     },
     {
       statusSlug: 'in-progress',
-      title: 'Booking flow rebuild',
-      description: 'Rebuild the four-step booking flow on the new component library.',
+      title: 'A foglalási folyamat újraépítése',
+      description: 'A négylépéses foglalási folyamat újraépítése az új komponenskönyvtárra.',
       assigneeIndex: 1,
       tagSlugs: ['development'],
       subtasks: [
-        { statusSlug: 'done', title: 'Step 1 — date and party size', assigneeIndex: 1 },
-        { statusSlug: 'in-progress', title: 'Step 2 — table selection', assigneeIndex: 1 },
-        { statusSlug: 'backlog', title: 'Step 3 — guest details', assigneeIndex: null },
+        { statusSlug: 'done', title: '1. lépés — dátum és létszám', assigneeIndex: 1 },
+        { statusSlug: 'in-progress', title: '2. lépés — asztalválasztás', assigneeIndex: 1 },
+        { statusSlug: 'backlog', title: '3. lépés — vendégadatok', assigneeIndex: null },
       ],
     },
     {
       statusSlug: 'in-progress',
-      title: 'Fix layout shift on the gallery page',
-      description: 'Images without intrinsic dimensions push the footer around on first paint.',
+      title: 'Elrendezés-ugrás javítása a galéria oldalon',
+      description: 'A méret nélküli képek első betöltéskor elmozdítják a láblécet.',
       assigneeIndex: 1,
       tagSlugs: ['bugfix'],
     },
     {
       statusSlug: 'backlog',
-      title: 'Analytics and conversion tracking',
-      description: 'Event map for the new funnel plus the dashboard the client reviews weekly.',
+      title: 'Analitika és konverziókövetés',
+      description: 'Eseménytérkép az új tölcsérhez, valamint az ügyfél által hetente átnézett irányítópult.',
       assigneeIndex: 0,
       tagSlugs: ['development'],
     },
     {
       statusSlug: 'backlog',
-      title: 'Content migration',
-      description: 'Move and re-edit the existing copy into the new page templates.',
+      title: 'Tartalommigráció',
+      description: 'A meglévő szövegek átemelése és átszerkesztése az új oldalsablonokba.',
       assigneeIndex: null,
       tagSlugs: [],
     },
@@ -246,50 +246,50 @@ const DEMO_TASKS: Record<string, TaskSeed[]> = {
   ATLAS: [
     {
       statusSlug: 'done',
-      title: 'Source system audit',
-      description: 'Catalogue the six source systems, their volumes and their refresh windows.',
+      title: 'Forrásrendszerek felmérése',
+      description: 'A hat forrásrendszer, az adatmennyiségek és a frissítési ablakok katalogizálása.',
       assigneeIndex: 0,
       tagSlugs: ['research'],
     },
     {
       statusSlug: 'in-progress',
-      title: 'Ingest pipeline',
-      description: 'Incremental loads with replay, running on the customer scheduler.',
+      title: 'Betöltési folyamat',
+      description: 'Inkrementális betöltés újrajátszással, az ügyfél ütemezőjén futtatva.',
       assigneeIndex: 4,
       tagSlugs: ['development'],
       comments: [
-        'Replay from an arbitrary watermark works; still tuning the batch size for the largest table.',
+        'Az újrajátszás tetszőleges vízjeltől működik; a legnagyobb tábla kötegméretét még hangoljuk.',
       ],
       subtasks: [
-        { statusSlug: 'done', title: 'Connector framework', assigneeIndex: 4 },
-        { statusSlug: 'in-progress', title: 'Incremental watermarks', assigneeIndex: 4 },
+        { statusSlug: 'done', title: 'Csatlakozó-keretrendszer', assigneeIndex: 4 },
+        { statusSlug: 'in-progress', title: 'Inkrementális vízjelek', assigneeIndex: 4 },
       ],
     },
     {
       statusSlug: 'in-progress',
-      title: 'Warehouse dimensional model',
-      description: 'Star schema for orders, customers and merchandising decisions.',
+      title: 'Adattárház dimenzionális modell',
+      description: 'Csillagséma a rendelésekhez, ügyfelekhez és árukezelési döntésekhez.',
       assigneeIndex: 0,
       tagSlugs: ['development'],
     },
     {
       statusSlug: 'in-review',
-      title: 'Reporting API contract',
-      description: 'The endpoints the customer BI layer reads, versioned and documented.',
+      title: 'Riport API szerződés',
+      description: 'Az ügyfél BI rétege által olvasott végpontok, verziózva és dokumentálva.',
       assigneeIndex: 2,
       tagSlugs: ['client-call'],
     },
     {
       statusSlug: 'backlog',
-      title: 'Data quality monitors',
-      description: 'Freshness, row-count and null-rate checks with alerting into the customer channel.',
+      title: 'Adatminőség-figyelők',
+      description: 'Frissesség-, sorszám- és null-arány-ellenőrzések riasztással az ügyfél csatornájába.',
       assigneeIndex: 4,
       tagSlugs: ['development'],
     },
     {
       statusSlug: 'backlog',
-      title: 'Handover documentation',
-      description: 'Runbook, architecture note and the on-call escalation path.',
+      title: 'Átadási dokumentáció',
+      description: 'Üzemeltetési kézikönyv, architektúra-leírás és az ügyeleti eszkalációs útvonal.',
       assigneeIndex: null,
       tagSlugs: ['internal'],
     },
@@ -297,30 +297,30 @@ const DEMO_TASKS: Record<string, TaskSeed[]> = {
   ORBIT: [
     {
       statusSlug: 'done',
-      title: 'March incident — checkout timeouts',
-      description: 'Connection pool exhaustion under the promotion traffic spike.',
+      title: 'Márciusi incidens — időtúllépések a pénztárban',
+      description: 'A kapcsolatkészlet kimerült az akció miatti forgalmi csúcs alatt.',
       assigneeIndex: 4,
       tagSlugs: ['bugfix'],
-      comments: ['Root cause and the pool sizing change written up for the customer.'],
+      comments: ['A kiváltó okot és a készletméret módosítását írásban összefoglaltuk az ügyfélnek.'],
     },
     {
       statusSlug: 'in-progress',
-      title: 'Monthly dependency and security updates',
-      description: 'Patch level, CVE review and a staged rollout.',
+      title: 'Havi függőség- és biztonsági frissítések',
+      description: 'Javítási szint, CVE-áttekintés és lépcsőzetes bevezetés.',
       assigneeIndex: 4,
       tagSlugs: ['internal'],
     },
     {
       statusSlug: 'in-progress',
-      title: 'Weekly check-in call',
-      description: 'Standing Thursday call — backlog triage and the week ahead.',
+      title: 'Heti egyeztető hívás',
+      description: 'Állandó csütörtöki hívás — teendőlista rendezése és a következő hét terve.',
       assigneeIndex: 1,
       tagSlugs: ['client-call'],
     },
     {
       statusSlug: 'backlog',
-      title: 'Search relevance tuning',
-      description: 'Synonyms and boosting for the ten highest-volume queries.',
+      title: 'Keresési relevancia hangolása',
+      description: 'Szinonimák és súlyozás a tíz leggyakoribb kereséshez.',
       assigneeIndex: 1,
       tagSlugs: ['development'],
     },
@@ -328,23 +328,23 @@ const DEMO_TASKS: Record<string, TaskSeed[]> = {
   NOVA: [
     {
       statusSlug: 'done',
-      title: 'Stakeholder interviews',
-      description: 'Nine interviews across finance, warehouse and customer service.',
+      title: 'Interjúk az érintettekkel',
+      description: 'Kilenc interjú a pénzügy, a raktár és az ügyfélszolgálat munkatársaival.',
       assigneeIndex: 2,
       tagSlugs: ['client-call', 'research'],
     },
     {
       statusSlug: 'in-review',
-      title: 'Process gap analysis',
-      description: 'Where the current ERP is worked around, and what that costs per month.',
+      title: 'Folyamathiány-elemzés',
+      description: 'Hol kerülik meg a jelenlegi ERP-t, és ez havonta mennyibe kerül.',
       assigneeIndex: 2,
       tagSlugs: ['research'],
-      comments: ['Draft with the client; feedback expected once the vendor short-list closes.'],
+      comments: ['A tervezet az ügyfélnél van; visszajelzés a szállítói rövidlista lezárása után várható.'],
     },
     {
       statusSlug: 'backlog',
-      title: 'Migration options and estimates',
-      description: 'Three options with cost, risk and a rough delivery window each.',
+      title: 'Migrációs lehetőségek és becslések',
+      description: 'Három lehetőség, mindegyikhez költséggel, kockázattal és durva szállítási időablakkal.',
       assigneeIndex: 0,
       tagSlugs: [],
     },
@@ -352,31 +352,31 @@ const DEMO_TASKS: Record<string, TaskSeed[]> = {
 }
 
 const ENTRY_NOTES = [
-  'Pairing session on the open items',
-  'Implementation and self-review',
-  'Client call and follow-up notes',
-  'Code review and feedback round',
-  'Debugging the reported regression',
-  'Refinement and estimates for the next sprint',
-  'Documentation and handover notes',
-  'Environment and deployment work',
-  'Design review with the team',
-  'Investigating the reported edge case',
+  'Páros munka a nyitott tételeken',
+  'Megvalósítás és önellenőrzés',
+  'Ügyfélhívás és utókövetési jegyzetek',
+  'Kódáttekintés és visszajelzési kör',
+  'A bejelentett regresszió hibakeresése',
+  'Finomítás és becslés a következő sprinthez',
+  'Dokumentáció és átadási jegyzetek',
+  'Környezeti és telepítési munkák',
+  'Tervezési áttekintés a csapattal',
+  'A bejelentett határeset kivizsgálása',
 ]
 
 const NONBILLABLE_NOTES = [
-  'Internal team sync',
-  'Knowledge sharing session',
-  'Onboarding a new team member',
+  'Belső csapategyeztetés',
+  'Tudásmegosztó alkalom',
+  'Új csapattag betanítása',
 ]
 
 /** Names used by `seedStaffTeamExamples`, in the order the demo projects expect them. */
 const PREFERRED_MEMBER_NAMES = [
-  'Alex Chen',
-  'Priya Nair',
-  'Marta Lopez',
-  'Samir Haddad',
-  'Jordan Kim',
+  'Kovács Péter',
+  'Nagy Eszter',
+  'Szabó Katalin',
+  'Tóth Gábor',
+  'Horváth Dániel',
 ]
 
 const WEEKS_OF_HISTORY = 10
@@ -429,9 +429,9 @@ async function resolveCustomers(
   scope: StaffTimeTrackingSeedScope,
 ): Promise<ResolvedCustomer[]> {
   const fallback: ResolvedCustomer[] = [
-    { id: null, name: 'Copperleaf Design Co.' },
-    { id: null, name: 'Harborview Analytics' },
-    { id: null, name: 'Northwind Retail Group' },
+    { id: null, name: 'Rézlevél Dizájn Kft.' },
+    { id: null, name: 'Kikötő Analitika Zrt.' },
+    { id: null, name: 'Északi Szél Kereskedelmi Kft.' },
   ]
   try {
     const entities = await findWithDecryption(
@@ -589,7 +589,7 @@ export async function seedStaffTimeTrackingExamples(
           organizationId: scope.organizationId,
           timeProjectId: project.id,
           staffMemberId: member.id,
-          role: seed.memberRoles[position] ?? 'Consultant',
+          role: seed.memberRoles[position] ?? 'Tanácsadó',
           status: 'active',
           // The lead and the first collaborator are pinned into the weekly grid so
           // the grid has rows the moment it opens.
@@ -1018,10 +1018,10 @@ async function seedDemoReports(args: ReportSeedArgs): Promise<void> {
   }
 
   const monthLabel = (date: Date) =>
-    `${date.toLocaleString('en-US', { month: 'long', timeZone: 'UTC' })} ${date.getUTCFullYear()}`
+    `${date.toLocaleString('hu-HU', { month: 'long', timeZone: 'UTC' })} ${date.getUTCFullYear()}`
 
   await createReport(customerGroups[0], {
-    title: `${monthLabel(previousMonthStart)} — time and materials`,
+    title: `${monthLabel(previousMonthStart)} — ráfordításalapú elszámolás`,
     periodFrom: previousMonthStart,
     periodTo: previousMonthEnd,
     close: true,
@@ -1029,7 +1029,7 @@ async function seedDemoReports(args: ReportSeedArgs): Promise<void> {
 
   const draftGroup = customerGroups[1] ?? customerGroups[0]
   await createReport(draftGroup, {
-    title: `${monthLabel(monthStart)} — work in progress`,
+    title: `${monthLabel(monthStart)} — folyamatban lévő munka`,
     periodFrom: monthStart,
     periodTo: today,
     close: false,

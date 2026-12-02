@@ -20,8 +20,8 @@ export type ExampleShippingSeed = {
 export const EXAMPLE_SHIPPING_METHODS: ExampleShippingSeed[] = [
   {
     code: 'standard-ground',
-    name: 'Standard Ground',
-    description: 'Delivery in 3-5 business days.',
+    name: 'Normál futárszolgálat',
+    description: 'Kézbesítés 3-5 munkanapon belül.',
     carrierCode: 'ground',
     providerKey: 'flat-rate',
     serviceLevel: 'ground',
@@ -34,7 +34,7 @@ export const EXAMPLE_SHIPPING_METHODS: ExampleShippingSeed[] = [
       rates: [
         {
           id: 'ground-small',
-          name: 'Domestic (0-5kg)',
+          name: 'Belföldi (0-5 kg)',
           metric: 'weight',
           min: 0,
           max: 5,
@@ -44,7 +44,7 @@ export const EXAMPLE_SHIPPING_METHODS: ExampleShippingSeed[] = [
         },
         {
           id: 'ground-heavy',
-          name: 'Heavy parcels (5-20kg)',
+          name: 'Nehéz csomagok (5-20 kg)',
           metric: 'weight',
           min: 5,
           max: 20,
@@ -57,8 +57,8 @@ export const EXAMPLE_SHIPPING_METHODS: ExampleShippingSeed[] = [
   },
   {
     code: 'express-air',
-    name: 'Express Air',
-    description: 'Priority courier (1-2 business days).',
+    name: 'Expressz légi szállítás',
+    description: 'Elsőbbségi futár (1-2 munkanap).',
     carrierCode: 'air',
     providerKey: 'flat-rate',
     serviceLevel: 'express',
@@ -71,7 +71,7 @@ export const EXAMPLE_SHIPPING_METHODS: ExampleShippingSeed[] = [
       rates: [
         {
           id: 'express-light',
-          name: 'Express 0-2kg',
+          name: 'Expressz 0-2 kg',
           metric: 'weight',
           min: 0,
           max: 2,
@@ -81,7 +81,7 @@ export const EXAMPLE_SHIPPING_METHODS: ExampleShippingSeed[] = [
         },
         {
           id: 'express-standard',
-          name: 'Express 2-10kg',
+          name: 'Expressz 2-10 kg',
           metric: 'weight',
           min: 2,
           max: 10,
@@ -106,10 +106,10 @@ export type ExamplePaymentSeed = {
 export const EXAMPLE_PAYMENT_METHODS: ExamplePaymentSeed[] = [
   {
     code: 'card',
-    name: 'Credit Card',
+    name: 'Bankkártya',
     description: 'Visa, Mastercard, Amex.',
     providerKey: 'stripe',
-    terms: 'Charge is captured on shipment.',
+    terms: 'A terhelés a feladáskor történik.',
     providerSettings: {
       publishableKey: 'pk_test_example',
       secretKey: 'sk_test_example',
@@ -120,20 +120,20 @@ export const EXAMPLE_PAYMENT_METHODS: ExamplePaymentSeed[] = [
   },
   {
     code: 'bank-transfer',
-    name: 'Bank Transfer',
-    description: 'Pay by wire transfer.',
+    name: 'Banki átutalás',
+    description: 'Fizetés banki átutalással.',
     providerKey: 'wire-transfer',
-    terms: 'Due within 7 days of invoice.',
+    terms: 'Fizetési határidő: a számla kiállításától számított 7 nap.',
     providerSettings: {
-      instructions: 'Please wire funds to ACME Corp, IBAN XX00 0000 0000 0000 0000 0000.',
+      instructions: 'Kérjük, az összeget utalja a Példa Kereskedelmi Kft. részére, IBAN: HU00 0000 0000 0000 0000 0000 0000.',
       accountNumber: 'ACME-IBAN-0001',
       dueDays: 7,
     },
   },
   {
     code: 'cod',
-    name: 'Cash on Delivery',
-    description: 'Pay courier on delivery.',
+    name: 'Utánvét',
+    description: 'Fizetés a futárnak átvételkor.',
     providerKey: 'cash-on-delivery',
     providerSettings: {
       feeFlat: 4,

@@ -130,38 +130,38 @@ async function attachMediaFromExamples(
 const PRODUCT_FIELDSETS = [
   {
     code: "fashion_mens_footwear",
-    label: "Fashion · Men · Footwear",
+    label: "Divat · Férfi · Lábbeli",
     icon: "carbon:sneaker",
     description:
-      "Material, construction, and care metadata for men’s performance footwear.",
+      "Anyag-, szerkezet- és ápolási adatok férfi sportcipőkhöz.",
     groups: [
-      { code: "identity", title: "Identity" },
-      { code: "materials", title: "Materials & Build" },
-      { code: "care", title: "Care instructions" },
+      { code: "identity", title: "Azonosítás" },
+      { code: "materials", title: "Anyagok és kivitelezés" },
+      { code: "care", title: "Ápolási útmutató" },
     ],
   },
   {
     code: "fashion_womens_dresses",
-    label: "Fashion · Women · Dresses & Jumpsuits",
+    label: "Divat · Női · Ruhák és overallok",
     icon: "solar:dress-linear",
-    description: "Silhouette, fabric, and care metadata for womenswear.",
+    description: "Szabás-, anyag- és ápolási adatok női ruházathoz.",
     groups: [
-      { code: "identity", title: "Identity" },
-      { code: "materials", title: "Materials" },
-      { code: "fit", title: "Fit & Length" },
-      { code: "care", title: "Care instructions" },
+      { code: "identity", title: "Azonosítás" },
+      { code: "materials", title: "Anyagok" },
+      { code: "fit", title: "Szabás és hossz" },
+      { code: "care", title: "Ápolási útmutató" },
     ],
   },
   {
     code: "service_schedule",
-    label: "Services · Scheduling",
+    label: "Szolgáltatások · Időpontfoglalás",
     icon: "solar:calendar-linear",
     description:
-      "Scheduling, preparation, and delivery metadata for service offerings.",
+      "Időbeosztási, előkészítési és teljesítési adatok szolgáltatásokhoz.",
     groups: [
-      { code: "identity", title: "Identity" },
-      { code: "timing", title: "Timing rules" },
-      { code: "resources", title: "Resources & Delivery" },
+      { code: "identity", title: "Azonosítás" },
+      { code: "timing", title: "Időzítési szabályok" },
+      { code: "resources", title: "Erőforrások és teljesítés" },
     ],
   },
 ] as const;
@@ -169,33 +169,33 @@ const PRODUCT_FIELDSETS = [
 const VARIANT_FIELDSETS = [
   {
     code: "fashion_mens_footwear",
-    label: "Fashion · Men · Footwear",
+    label: "Divat · Férfi · Lábbeli",
     icon: "carbon:sneaker",
-    description: "Variant-level sizing metadata for men’s footwear.",
+    description: "Változatszintű méretadatok férfi lábbelikhez.",
     groups: [
-      { code: "fit", title: "Fit" },
-      { code: "finish", title: "Finish" },
+      { code: "fit", title: "Méret" },
+      { code: "finish", title: "Kivitel" },
     ],
   },
   {
     code: "fashion_womens_dresses",
-    label: "Fashion · Women · Dresses & Jumpsuits",
+    label: "Divat · Női · Ruhák és overallok",
     icon: "solar:dress-linear",
-    description: "Variant-level sizing metadata for womenswear.",
+    description: "Változatszintű méretadatok női ruházathoz.",
     groups: [
-      { code: "fit", title: "Fit" },
-      { code: "finish", title: "Finish" },
+      { code: "fit", title: "Méret" },
+      { code: "finish", title: "Kivitel" },
     ],
   },
   {
     code: "service_schedule",
-    label: "Services · Scheduling",
+    label: "Szolgáltatások · Időpontfoglalás",
     icon: "solar:calendar-linear",
     description:
-      "Provider, duration, and environment metadata for service slots.",
+      "Szolgáltató-, időtartam- és helyszínadatok az idősávokhoz.",
     groups: [
-      { code: "provider", title: "Provider" },
-      { code: "environment", title: "Environment" },
+      { code: "provider", title: "Szolgáltató" },
+      { code: "environment", title: "Helyszín" },
     ],
   },
 ] as const;
@@ -203,8 +203,8 @@ const VARIANT_FIELDSETS = [
 const CUSTOM_FIELD_SETS: FieldSetInput[] = [
   defineFields(E.catalog.catalog_product, [
     cf.text("style_code", {
-      label: "Style code",
-      description: "Reference code shared with merchandising teams.",
+      label: "Fazonkód",
+      description: "A termékmenedzsmenttel közös hivatkozási kód.",
       filterable: true,
       fieldset: "fashion_mens_footwear",
       group: { code: "identity" },
@@ -213,19 +213,19 @@ const CUSTOM_FIELD_SETS: FieldSetInput[] = [
       "upper_material",
       ["engineered_knit", "full_grain_leather", "recycled_mesh"],
       {
-        label: "Upper material",
+        label: "Felsőrész anyaga",
         fieldset: "fashion_mens_footwear",
         group: { code: "materials" },
         filterable: true,
       },
     ),
     cf.select("cushioning_profile", ["responsive", "plush", "stability"], {
-      label: "Cushioning profile",
+      label: "Párnázás típusa",
       fieldset: "fashion_mens_footwear",
       group: { code: "materials" },
     }),
     cf.multiline("care_notes", {
-      label: "Care notes",
+      label: "Ápolási megjegyzések",
       editor: "markdown",
       fieldset: "fashion_mens_footwear",
       group: { code: "care" },
@@ -233,23 +233,23 @@ const CUSTOM_FIELD_SETS: FieldSetInput[] = [
   ]),
   defineFields(E.catalog.catalog_product, [
     cf.select("silhouette", ["wrap", "column", "fit_and_flare", "jumpsuit"], {
-      label: "Silhouette",
+      label: "Szabásvonal",
       fieldset: "fashion_womens_dresses",
       group: { code: "identity" },
       filterable: true,
     }),
     cf.select("fabric_mix", ["silk_blend", "recycled_poly", "linen", "cupro"], {
-      label: "Fabric mix",
+      label: "Anyagösszetétel",
       fieldset: "fashion_womens_dresses",
       group: { code: "materials" },
     }),
     cf.select("occasion_ready", ["daytime", "evening", "resort"], {
-      label: "Occasion",
+      label: "Alkalom",
       fieldset: "fashion_womens_dresses",
       group: { code: "fit" },
     }),
     cf.multiline("finishing_details", {
-      label: "Finishing details",
+      label: "Kidolgozási részletek",
       editor: "markdown",
       fieldset: "fashion_womens_dresses",
       group: { code: "care" },
@@ -257,58 +257,58 @@ const CUSTOM_FIELD_SETS: FieldSetInput[] = [
   ]),
   defineFields(E.catalog.catalog_product_variant, [
     cf.integer("shoe_size", {
-      label: "US size",
+      label: "US méret",
       fieldset: "fashion_mens_footwear",
       group: { code: "fit" },
       filterable: true,
     }),
     cf.select("shoe_width", ["B", "D", "EE"], {
-      label: "Width",
+      label: "Szélesség",
       fieldset: "fashion_mens_footwear",
       group: { code: "fit" },
     }),
     cf.text("colorway", {
-      label: "Colorway",
+      label: "Színvariáció",
       fieldset: "fashion_mens_footwear",
       group: { code: "finish" },
     }),
   ]),
   defineFields(E.catalog.catalog_product_variant, [
     cf.integer("numeric_size", {
-      label: "Numeric size",
+      label: "Számozott méret",
       fieldset: "fashion_womens_dresses",
       group: { code: "fit" },
     }),
     cf.select("length_profile", ["mini", "midi", "maxi"], {
-      label: "Length",
+      label: "Hossz",
       fieldset: "fashion_womens_dresses",
       group: { code: "fit" },
     }),
     cf.text("color_story", {
-      label: "Color story",
+      label: "Színvilág",
       fieldset: "fashion_womens_dresses",
       group: { code: "finish" },
     }),
   ]),
   defineFields(E.catalog.catalog_product, [
     cf.integer("service_duration_minutes", {
-      label: "Duration (minutes)",
-      description: "Length of a single service slot.",
+      label: "Időtartam (perc)",
+      description: "Egy szolgáltatási idősáv hossza.",
       fieldset: "service_schedule",
       group: { code: "timing" },
       filterable: true,
       required: true,
     }),
     cf.integer("service_buffer_minutes", {
-      label: "Buffer between appointments",
+      label: "Szünet az időpontok között",
       description:
-        "Minimum downtime between consecutive service slots (minutes).",
+        "Minimális szünet az egymást követő idősávok között (perc).",
       fieldset: "service_schedule",
       group: { code: "timing" },
     }),
     cf.text("service_location", {
-      label: "Location / Room",
-      description: "Where the service is delivered.",
+      label: "Helyszín / terem",
+      description: "A szolgáltatás nyújtásának helye.",
       fieldset: "service_schedule",
       group: { code: "identity" },
     }),
@@ -316,17 +316,17 @@ const CUSTOM_FIELD_SETS: FieldSetInput[] = [
       "service_resources",
       ["stylist", "therapist", "treatment_room", "wash_station", "steam_room"],
       {
-        label: "Required resources",
-        description: "Staff or rooms required to perform the service.",
+        label: "Szükséges erőforrások",
+        description: "A szolgáltatáshoz szükséges munkatársak vagy helyiségek.",
         fieldset: "service_schedule",
         group: { code: "resources" },
         multi: true,
       },
     ),
     cf.boolean("service_remote_available", {
-      label: "Remote session available",
+      label: "Távoli alkalom elérhető",
       description:
-        "Indicates whether the service can be performed remotely or virtually.",
+        "Jelzi, hogy a szolgáltatás távolról vagy online is igénybe vehető-e.",
       fieldset: "service_schedule",
       group: { code: "resources" },
       defaultValue: false,
@@ -334,22 +334,22 @@ const CUSTOM_FIELD_SETS: FieldSetInput[] = [
   ]),
   defineFields(E.catalog.catalog_product_variant, [
     cf.select("provider_level", ["junior", "senior", "master"], {
-      label: "Provider level",
-      description: "Seniority of the assigned specialist.",
+      label: "Szakember szintje",
+      description: "A kijelölt szakember tapasztalati szintje.",
       fieldset: "service_schedule",
       group: { code: "provider" },
       filterable: true,
     }),
     cf.text("staff_member", {
-      label: "Staff member",
+      label: "Munkatárs",
       description:
-        "Optional name of the staff member who usually delivers this variant.",
+        "Annak a munkatársnak a neve (opcionális), aki általában ezt a változatot nyújtja.",
       fieldset: "service_schedule",
       group: { code: "provider" },
     }),
     cf.select("environment_type", ["studio", "suite", "on_site"], {
-      label: "Environment",
-      description: "Where the session is hosted.",
+      label: "Helyszín",
+      description: "Az alkalom helyszíne.",
       fieldset: "service_schedule",
       group: { code: "environment" },
     }),
@@ -366,28 +366,28 @@ type CategorySeed = {
 const CATEGORY_TREE: CategorySeed[] = [
   {
     slug: "fashion",
-    name: "Fashion",
-    description: "Seasonal assortments and vertical-specific collections.",
+    name: "Divat",
+    description: "Szezonális választék és szakterületi kollekciók.",
     children: [
       {
         slug: "fashion-men",
-        name: "Men",
+        name: "Férfi",
         children: [
           {
             slug: "fashion-men-footwear",
-            name: "Footwear",
-            description: "Premium sneakers, boots, and sandals.",
+            name: "Lábbeli",
+            description: "Prémium sportcipők, csizmák és szandálok.",
           },
         ],
       },
       {
         slug: "fashion-women",
-        name: "Women",
+        name: "Női",
         children: [
           {
             slug: "fashion-women-dresses-jumpsuits",
-            name: "Dresses & Jumpsuits",
-            description: "Occasion-ready dresses and tailored jumpsuits.",
+            name: "Ruhák és overallok",
+            description: "Alkalmi ruhák és szabott overallok.",
           },
         ],
       },
@@ -395,19 +395,19 @@ const CATEGORY_TREE: CategorySeed[] = [
   },
   {
     slug: "services",
-    name: "Services",
-    description: "Bookable in-person and virtual experiences.",
+    name: "Szolgáltatások",
+    description: "Személyesen és online foglalható szolgáltatások.",
     children: [
       {
         slug: "services-hairdresser",
-        name: "Hairdresser",
+        name: "Fodrászat",
         description:
-          "Salon services ranging from quick trims to signature looks.",
+          "Szalonszolgáltatások a gyors igazítástól a teljes frizuraátalakításig.",
       },
       {
         slug: "services-massage",
-        name: "Massage",
-        description: "Wellness treatments and bodywork sessions.",
+        name: "Masszázs",
+        description: "Wellnesskezelések és testkezelések.",
       },
     ],
   },
@@ -448,11 +448,11 @@ type ProductSeed = {
 
 const PRODUCT_SEEDS: ProductSeed[] = [
   {
-    title: "Atlas Runner Sneaker",
+    title: "Atlasz futócipő",
     handle: "atlas-runner-sneaker",
     sku: "ATLAS-RUNNER",
     description:
-      "Lightweight road sneaker engineered with a breathable knit upper, recycled TPU overlays, and a decoupled heel for smooth transitions.",
+      "Könnyű aszfaltfutó cipő légáteresztő kötött felsőrésszel, újrahasznosított TPU-erősítéssel és leválasztott sarokrésszel a gördülékeny lépésekért.",
     categorySlug: "fashion-men-footwear",
     customFieldsetCode: "fashion_mens_footwear",
     variantFieldsetCode: "fashion_mens_footwear",
@@ -463,20 +463,20 @@ const PRODUCT_SEEDS: ProductSeed[] = [
       upper_material: "engineered_knit",
       cushioning_profile: "responsive",
       care_notes:
-        "Spot clean after each run and air dry. Avoid machine drying.",
+        "Minden futás után foltokban tisztítsa, és hagyja levegőn megszáradni. Gépi szárítása kerülendő.",
     },
     media: [{ file: "atlas-runner-midnight-1.png" }],
     variants: [
       {
-        name: "Midnight Navy · US 8",
+        name: "Éjkék · US 8",
         sku: "ATLAS-RUN-NAVY-8",
         isDefault: true,
-        optionValues: { color: "Midnight Navy", size: "US 8" },
+        optionValues: { color: "Éjkék", size: "US 8" },
         prices: { regular: 168, sale: 148 },
         customFields: {
           shoe_size: 8,
           shoe_width: "D",
-          colorway: "Midnight Navy",
+          colorway: "Éjkék",
         },
         media: [
           { file: "atlas-runner-midnight-1.png" },
@@ -484,14 +484,14 @@ const PRODUCT_SEEDS: ProductSeed[] = [
         ],
       },
       {
-        name: "Glacier Grey · US 10",
+        name: "Gleccserszürke · US 10",
         sku: "ATLAS-RUN-GLACIER-10",
-        optionValues: { color: "Glacier Grey", size: "US 10" },
+        optionValues: { color: "Gleccserszürke", size: "US 10" },
         prices: { regular: 168, sale: 138 },
         customFields: {
           shoe_size: 10,
           shoe_width: "EE",
-          colorway: "Glacier Grey",
+          colorway: "Gleccserszürke",
         },
         media: [
           { file: "atlas-runner-glacier-1.png" },
@@ -501,58 +501,58 @@ const PRODUCT_SEEDS: ProductSeed[] = [
     ],
   },
   {
-    title: "Aurora Wrap Dress",
+    title: "Hajnal átlapolt ruha",
     handle: "aurora-wrap-dress",
     sku: "AURORA-WRAP",
     description:
-      "Bias-cut wrap dress with blouson sleeves, matte silk blend, and hidden interior snaps so the placket stays put at events.",
+      "Ferdén szabott átlapolt ruha buggyos ujjakkal, matt selyemkeverék anyagból, rejtett belső patentokkal, hogy a ruha az eseményeken is a helyén maradjon.",
     categorySlug: "fashion-women-dresses-jumpsuits",
     customFieldsetCode: "fashion_womens_dresses",
     variantFieldsetCode: "fashion_womens_dresses",
     unit: "unit",
-    metadata: { capsule: "Evening Atelier", season: "Resort 25" },
+    metadata: { capsule: "Esti szalon", season: "Üdülő 25" },
     customFields: {
       silhouette: "wrap",
       fabric_mix: "silk_blend",
       occasion_ready: "evening",
       finishing_details:
-        "Hand-finished hem with subtle tonal beading along the wrap edge.",
+        "Kézzel eldolgozott szegély, az átlapolás szélén finom, tónusazonos gyöngydíszítéssel.",
     },
     media: [{ file: "aurora-wrap-rosewood.png" }],
     variants: [
       {
-        name: "Rosewood · Medium",
+        name: "Rózsafa · M",
         sku: "AURORA-ROSE-M",
         isDefault: true,
-        optionValues: { color: "Rosewood", size: "Medium" },
+        optionValues: { color: "Rózsafa", size: "M" },
         prices: { regular: 248, sale: 212 },
         customFields: {
           numeric_size: 6,
           length_profile: "midi",
-          color_story: "Rosewood",
+          color_story: "Rózsafa",
         },
         media: [{ file: "aurora-wrap-rosewood.png" }],
       },
       {
-        name: "Celestial · Large",
+        name: "Égkék · L",
         sku: "AURORA-CELESTIAL-L",
-        optionValues: { color: "Celestial", size: "Large" },
+        optionValues: { color: "Égkék", size: "L" },
         prices: { regular: 248, sale: 198 },
         customFields: {
           numeric_size: 8,
           length_profile: "maxi",
-          color_story: "Celestial blue",
+          color_story: "Égszínkék",
         },
         media: [{ file: "aurora-wrap-celestial.png" }],
       },
     ],
   },
   {
-    title: "Signature Haircut & Finish",
+    title: "Hajvágás és styling",
     handle: "signature-haircut-service",
     sku: "SERV-HAIR-60",
     description:
-      "Tailored haircut with relaxing wash, scalp massage, and styling finish. Designed for repeat visits in the demo portal.",
+      "Személyre szabott hajvágás pihentető hajmosással, fejbőrmasszázzsal és befejező stylinggal. Ismétlődő látogatásokhoz tervezve a demóportálon.",
     categorySlug: "services-hairdresser",
     customFieldsetCode: "service_schedule",
     variantFieldsetCode: "service_schedule",
@@ -561,21 +561,21 @@ const PRODUCT_SEEDS: ProductSeed[] = [
     customFields: {
       service_duration_minutes: 60,
       service_buffer_minutes: 15,
-      service_location: "Salon Studio 3",
+      service_location: "Szalon, 3-as stúdió",
       service_resources: "stylist,wash_station",
       service_remote_available: false,
     },
     media: [{ file: "hairdresser-service.png" }],
     variants: [
       {
-        name: "Senior Stylist · 60 min",
+        name: "Senior stylist · 60 perc",
         sku: "SERV-HAIR-60-SENIOR",
         isDefault: true,
         optionValues: { stylist: "Senior", duration: "60" },
         prices: { regular: 95, sale: 85 },
         customFields: {
           provider_level: "senior",
-          staff_member: "Amelia Hart",
+          staff_member: "Szabó Eszter",
           environment_type: "studio",
         },
         media: [{ file: "hairdresser-service.png" }],
@@ -583,11 +583,11 @@ const PRODUCT_SEEDS: ProductSeed[] = [
     ],
   },
   {
-    title: "Restorative Massage Session",
+    title: "Regeneráló masszázs",
     handle: "restorative-massage-service",
     sku: "SERV-MASSAGE-90",
     description:
-      "Full-body massage with aromatherapy oils and guided breathing. Includes complimentary refreshments and studio amenities.",
+      "Teljes testmasszázs aromaterápiás olajokkal és vezetett légzőgyakorlattal. Az ár tartalmazza a frissítőket és a stúdió szolgáltatásait.",
     categorySlug: "services-massage",
     customFieldsetCode: "service_schedule",
     variantFieldsetCode: "service_schedule",
@@ -596,21 +596,21 @@ const PRODUCT_SEEDS: ProductSeed[] = [
     customFields: {
       service_duration_minutes: 90,
       service_buffer_minutes: 20,
-      service_location: "Wellness Suite B",
+      service_location: "B wellnesslakosztály",
       service_resources: "therapist,treatment_room,steam_room",
       service_remote_available: false,
     },
     media: [{ file: "massage-service.png" }],
     variants: [
       {
-        name: "Master Therapist · 90 min",
+        name: "Mesterterapeuta · 90 perc",
         sku: "SERV-MASSAGE-90-MASTER",
         isDefault: true,
-        optionValues: { therapist: "Master", duration: "90" },
+        optionValues: { therapist: "Mester", duration: "90" },
         prices: { regular: 140, sale: 120 },
         customFields: {
           provider_level: "master",
-          staff_member: "Noah Li",
+          staff_member: "Kovács Bence",
           environment_type: "suite",
         },
         media: [{ file: "massage-service.png" }],
@@ -621,8 +621,8 @@ const PRODUCT_SEEDS: ProductSeed[] = [
 
 const CHANNEL_DEFINITION = {
   code: "fashion-online",
-  name: "Mercato Fashion Online",
-  description: "Direct-to-consumer storefront showcasing premium demos.",
+  name: "Mercato Divat Webáruház",
+  description: "Közvetlen értékesítési webáruház prémium bemutató termékekkel.",
   websiteUrl: "https://demo.open-mercato.com",
   contactEmail: "store@open-mercato.com",
 };
@@ -919,8 +919,8 @@ export async function seedCatalogExamples(
       tenantId: scope.tenantId,
       product,
       channelId: channel.id,
-      title: `${productSeed.title} · Online`,
-      description: "Offer curated for the demo storefront channel.",
+      title: `${productSeed.title} · Webáruház`,
+      description: "A bemutató webáruház csatornájára összeállított ajánlat.",
       metadata: { channelCode: CHANNEL_DEFINITION.code },
       isActive: true,
       createdAt: new Date(),

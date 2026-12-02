@@ -330,9 +330,9 @@ function buildBaseResourceCustomValues(
   const assetTag = normalizeAssetTag(tagSource ?? resourceName)
   return {
     asset_tag: assetTag,
-    owner: 'Operations',
+    owner: 'Üzemeltetés',
     warranty_expires: '2026-12-31',
-    ops_notes: `Seeded for ${resourceName}.`,
+    ops_notes: `Mintaadat: ${resourceName}.`,
   }
 }
 
@@ -344,10 +344,10 @@ function buildResourceTypeCustomValues(
     case RESOURCES_RESOURCE_FIELDSET_ROOM:
       return {
         room_floor: '1',
-        room_zone: 'North Wing',
+        room_zone: 'Északi szárny',
         room_projector: true,
         room_whiteboard: true,
-        room_access_notes: 'Keycard access required after 6pm.',
+        room_access_notes: '18 óra után belépőkártya szükséges.',
       }
     case RESOURCES_RESOURCE_FIELDSET_LAPTOP: {
       const serialSource = seedKey?.trim().length ? seedKey : 'resource'
@@ -357,27 +357,27 @@ function buildResourceTypeCustomValues(
         laptop_ram_gb: 16,
         laptop_storage_gb: 512,
         laptop_os: 'windows',
-        laptop_accessories: 'Docking station, charger, spare mouse.',
+        laptop_accessories: 'Dokkolóállomás, töltő, tartalék egér.',
       }
     }
     case RESOURCES_RESOURCE_FIELDSET_SEAT:
       return {
         seat_style: 'standard',
         seat_heated: false,
-        seat_positioning: 'Adjust headrest for extended sessions.',
+        seat_positioning: 'Hosszabb kezelésekhez állítsa be a fejtámlát.',
       }
     case RESOURCES_RESOURCE_FIELDSET_HAIR_KIT:
       return {
-        kit_inventory: 'Shears, clippers, comb set, cape, spray bottle.',
-        kit_restock_cycle: 'Monthly',
-        kit_maintenance: 'Replace clipper blades every quarter.',
+        kit_inventory: 'Olló, hajvágógép, fésűkészlet, beterítő, permetezőflakon.',
+        kit_restock_cycle: 'Havonta',
+        kit_maintenance: 'A hajvágógép pengéit negyedévente cserélni kell.',
       }
     case RESOURCES_RESOURCE_FIELDSET_DENTAL_CHAIR:
       return {
         chair_model: 'DX-300',
         chair_ultrasonic: true,
         chair_last_disinfected: '2025-01-01',
-        chair_inspection_notes: 'Monthly inspection scheduled.',
+        chair_inspection_notes: 'Havi ellenőrzés ütemezve.',
       }
     case RESOURCES_RESOURCE_FIELDSET_VEHICLE:
       return buildVehicleCustomValues(seedKey)
@@ -397,14 +397,14 @@ type VehicleSeedDetails = {
 const VEHICLE_SEED_DETAILS: Record<string, VehicleSeedDetails> = {
   'company-car-1': {
     model: 'Tesla Model 3',
-    plate: 'WWA 4K32',
+    plate: 'AA BC-123',
     fuelType: 'electric',
     mileageKm: 18240,
     lastService: '2025-02-18',
   },
   'company-car-2': {
     model: 'Volvo XC40 Recharge',
-    plate: 'WPR 9L18',
+    plate: 'AB DE-456',
     fuelType: 'electric',
     mileageKm: 22610,
     lastService: '2024-12-05',
@@ -498,60 +498,60 @@ async function fillMissingResourceActivityCustomFields(
 const RESOURCE_TYPE_SEEDS: ResourcesResourceTypeSeed[] = [
   {
     key: 'meeting_room',
-    name: 'Meeting room',
-    description: 'Collaborative space with A/V equipment.',
+    name: 'Tárgyaló',
+    description: 'Közös munkára alkalmas tér audiovizuális felszereléssel.',
     appearanceIcon: 'lucide:video',
     appearanceColor: '#2563eb',
   },
   {
     key: 'focus_room',
-    name: 'Focus room',
-    description: 'Quiet room for heads-down work.',
+    name: 'Csendes szoba',
+    description: 'Csendes helyiség elmélyült munkához.',
     appearanceIcon: 'lucide:door-closed',
     appearanceColor: '#0ea5e9',
   },
   {
     key: 'laptop',
-    name: 'Engineering laptop',
-    description: 'Portable computer for the delivery team.',
+    name: 'Fejlesztői laptop',
+    description: 'Hordozható számítógép a fejlesztőcsapat számára.',
     appearanceIcon: 'lucide:cpu',
     appearanceColor: '#14b8a6',
   },
   {
     key: 'company_car',
-    name: 'Company car',
-    description: 'Shared vehicle for client visits and errands.',
+    name: 'Céges autó',
+    description: 'Közös használatú jármű ügyféllátogatásokhoz és ügyintézéshez.',
     appearanceIcon: 'lucide:car',
     appearanceColor: '#7c3aed',
   },
 ]
 
 const TAG_SEEDS: ResourcesResourceTagSeed[] = [
-  { key: 'room', slug: 'room', label: 'Room', color: '#1d4ed8' },
-  { key: 'focus', slug: 'focus', label: 'Focus', color: '#0f766e' },
-  { key: 'tech', slug: 'tech', label: 'Tech', color: '#2563eb' },
-  { key: 'equipment', slug: 'equipment', label: 'Equipment', color: '#6b21a8' },
-  { key: 'vehicle', slug: 'vehicle', label: 'Vehicle', color: '#7c3aed' },
-  { key: 'collaboration', slug: 'collaboration', label: 'Collaboration', color: '#14b8a6' },
+  { key: 'room', slug: 'room', label: 'Helyiség', color: '#1d4ed8' },
+  { key: 'focus', slug: 'focus', label: 'Elmélyült munka', color: '#0f766e' },
+  { key: 'tech', slug: 'tech', label: 'Technika', color: '#2563eb' },
+  { key: 'equipment', slug: 'equipment', label: 'Eszköz', color: '#6b21a8' },
+  { key: 'vehicle', slug: 'vehicle', label: 'Jármű', color: '#7c3aed' },
+  { key: 'collaboration', slug: 'collaboration', label: 'Együttműködés', color: '#14b8a6' },
 ]
 
 const RESOURCE_SEEDS: ResourcesResourceSeed[] = [
-  { key: 'meeting-room-a', name: 'Meeting Room A', typeKey: 'meeting_room', tagKeys: ['room', 'collaboration'] },
-  { key: 'meeting-room-b', name: 'Meeting Room B', typeKey: 'meeting_room', tagKeys: ['room', 'collaboration'] },
-  { key: 'focus-room-1', name: 'Focus Room 1', typeKey: 'focus_room', tagKeys: ['room', 'focus'] },
-  { key: 'focus-room-2', name: 'Focus Room 2', typeKey: 'focus_room', tagKeys: ['room', 'focus'] },
-  { key: 'engineering-laptop-1', name: 'Engineering Laptop 1', typeKey: 'laptop', tagKeys: ['tech', 'equipment'] },
-  { key: 'engineering-laptop-2', name: 'Engineering Laptop 2', typeKey: 'laptop', tagKeys: ['tech', 'equipment'] },
-  { key: 'company-car-1', name: 'Tesla Model 3 - WWA 4K32', typeKey: 'company_car', tagKeys: ['vehicle'] },
-  { key: 'company-car-2', name: 'Volvo XC40 Recharge - WPR 9L18', typeKey: 'company_car', tagKeys: ['vehicle'] },
+  { key: 'meeting-room-a', name: 'A tárgyaló', typeKey: 'meeting_room', tagKeys: ['room', 'collaboration'] },
+  { key: 'meeting-room-b', name: 'B tárgyaló', typeKey: 'meeting_room', tagKeys: ['room', 'collaboration'] },
+  { key: 'focus-room-1', name: '1. csendes szoba', typeKey: 'focus_room', tagKeys: ['room', 'focus'] },
+  { key: 'focus-room-2', name: '2. csendes szoba', typeKey: 'focus_room', tagKeys: ['room', 'focus'] },
+  { key: 'engineering-laptop-1', name: '1. fejlesztői laptop', typeKey: 'laptop', tagKeys: ['tech', 'equipment'] },
+  { key: 'engineering-laptop-2', name: '2. fejlesztői laptop', typeKey: 'laptop', tagKeys: ['tech', 'equipment'] },
+  { key: 'company-car-1', name: 'Tesla Model 3 - AA BC-123', typeKey: 'company_car', tagKeys: ['vehicle'] },
+  { key: 'company-car-2', name: 'Volvo XC40 Recharge - AB DE-456', typeKey: 'company_car', tagKeys: ['vehicle'] },
 ]
 
 const RESOURCE_ACTIVITY_SEEDS: ResourcesResourceActivitySeed[] = [
   {
     resourceKey: 'meeting-room-a',
     activityType: 'Inspection scheduled',
-    subject: 'AV equipment inspection',
-    body: 'Quarterly AV inspection scheduled with facilities.',
+    subject: 'Audiovizuális eszközök ellenőrzése',
+    body: 'Negyedéves AV-ellenőrzés egyeztetve a létesítménygazdálkodással.',
     appearanceIcon: 'lucide:clipboard-check',
     appearanceColor: '#0ea5e9',
     daysAgo: 10,
@@ -564,8 +564,8 @@ const RESOURCE_ACTIVITY_SEEDS: ResourcesResourceActivitySeed[] = [
   {
     resourceKey: 'engineering-laptop-1',
     activityType: 'Calibration',
-    subject: 'Battery health calibration',
-    body: 'Battery calibration completed after OS update.',
+    subject: 'Akkumulátor-állapot kalibrálása',
+    body: 'Az akkumulátor kalibrálása az operációs rendszer frissítése után elkészült.',
     appearanceIcon: 'lucide:gauge',
     appearanceColor: '#6366f1',
     daysAgo: 4,
@@ -578,8 +578,8 @@ const RESOURCE_ACTIVITY_SEEDS: ResourcesResourceActivitySeed[] = [
   {
     resourceKey: 'company-car-1',
     activityType: 'Maintenance completed',
-    subject: 'Tire rotation completed',
-    body: 'Rotation completed and tire pressure set to spec.',
+    subject: 'Gumiabroncsok felcserélése elkészült',
+    body: 'A felcserélés megtörtént, a guminyomás az előírás szerint beállítva.',
     appearanceIcon: 'lucide:check-circle-2',
     appearanceColor: '#16a34a',
     daysAgo: 22,

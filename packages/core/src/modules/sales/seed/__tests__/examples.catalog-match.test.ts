@@ -27,7 +27,7 @@ describe('sales example seed catalog references', () => {
   })
 
   it('links the haircut service lines to the seeded service variant', () => {
-    const haircut = references.filter((ref) => ref.line === 'Signature Haircut & Finish')
+    const haircut = references.filter((ref) => ref.line === 'Hajvágás és styling')
     expect(haircut.length).toBeGreaterThan(0)
     haircut.forEach((ref) => expect(ref.variantSku).toBe('SERV-HAIR-60-SENIOR'))
   })
