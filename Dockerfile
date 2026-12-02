@@ -492,7 +492,8 @@ RUN mkdir -p /app/apps/mercato/storage
 COPY docker/scripts/init-storage.sh /usr/local/sbin/om-init-storage
 
 RUN adduser -D -u 1001 omuser \
- && chown -R omuser:omuser /app/apps/mercato/storage \
+  && chown -R omuser:omuser /app/apps/mercato/storage /app/apps/mercato/.mercato/generated \
+ && chown omuser:omuser /app/apps/mercato/.mercato \
  && chown root:root /usr/local/sbin/om-init-storage \
  && chmod 0755 /usr/local/sbin/om-init-storage \
  && echo 'omuser ALL=(root) NOPASSWD: /usr/local/sbin/om-init-storage ""' > /etc/sudoers.d/omuser \
