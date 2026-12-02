@@ -56,6 +56,18 @@ async function resolveForCustomHost(
   }
 }
 
+const DEFAULT_UI_LOCALE = 'hu'
+const LOCALE_COOKIE = 'locale'
+const LOCALE_COOKIE_MAX_AGE_SECONDS = 60 * 60 * 24 * 365
+
+function withDefaultLocale(req: NextRequest, requestHeaders: Headers): boolean {
+  if (req.cookies.get(LOCALE_COOKIE)?.value) return false
+  const existing = requestHeaders.get('cookie')
+  const localeCookie = `${LOCALE_COOKIE}=${DEFAULT_UI_LOCALE}`
+  requestHeaders.set('cookie', existing ? `${existing}; ${localeCookie}` : localeCookie)
+  return true
+}
+
 export async function proxy(req: NextRequest) {
   // Kick off a one-shot warm-up the first time the proxy runs. Failures are
   // logged and ignored — per-request fetches keep working with an empty cache.
@@ -72,8 +84,16 @@ export async function proxy(req: NextRequest) {
     connectOrigins: [...stripeContentSecurityPolicy.connectOrigins, ...resolveDocumentsCollaborationCspOrigins()],
     frameAncestorOrigins: process.env.OM_DEV_SERVER_LOOPBACK_FRAMING === '1' ? devServerLoopbackFrameAncestorOrigins : [],
   })
+  const setDefaultLocale = withDefaultLocale(req, requestHeaders)
   function withContentSecurityPolicy(response: NextResponse) {
     response.headers.set('Content-Security-Policy', contentSecurityPolicy)
+    if (setDefaultLocale) {
+      response.cookies.set(LOCALE_COOKIE, DEFAULT_UI_LOCALE, {
+        path: '/',
+        maxAge: LOCALE_COOKIE_MAX_AGE_SECONDS,
+        sameSite: 'lax',
+      })
+    }
     return response
   }
 

@@ -1,8 +1,17 @@
 import { registerAppDictionaryLoader } from '@open-mercato/shared/lib/i18n/server'
+import { registerLocales } from '@open-mercato/shared/lib/i18n/locale-registry'
 import type { Locale } from '@open-mercato/shared/lib/i18n/config'
 import { registerModules } from '@open-mercato/shared/lib/modules/registry'
 import type { Module } from '@open-mercato/shared/modules/registry'
 import { loadI18nModules } from '@/.mercato/generated/modules.i18n.loaders.generated'
+
+declare module '@open-mercato/shared/lib/i18n/config' {
+  interface LocaleRegistry {
+    hu: true
+  }
+}
+
+registerLocales(['hu'])
 
 function registerLoadedLocaleModules(
   localeModules: Module[],
@@ -23,6 +32,8 @@ async function loadAppDictionary(locale: Locale): Promise<Record<string, unknown
       return import('../../i18n/de.json').then((module) => module.default)
     case 'ko':
       return import('../../i18n/ko.json').then((module) => module.default)
+    case 'hu':
+      return import('../../i18n/hu.json').then((module) => module.default)
     default:
       return import('../../i18n/en.json').then((module) => module.default)
   }
