@@ -1,0 +1,8 @@
+{
+  "cli.init.errors.concurrentInitialization": "Ehhez az adatbázishoz már elindult egy másik inicializálás. Újrapróbálás előtt ellenőrizze annak eredményét.",
+  "cli.init.errors.incompleteInitialization": "A(z) {database} inicializálása elindult, de nem fejeződött be. Ellenőrizze a korábbi inicializálás naplóit. A --reinstall kapcsolót csak akkor használja, ha törölni szeretné az adatbázist, és elölről kezdené.",
+  "cli.init.errors.initializationStateMissing": "Nem sikerült rögzíteni ennek az inicializálási kísérletnek a befejezését. Újrapróbálás előtt ellenőrizze az adatbázist és az inicializálás naplóit.",
+  "cli.init.errors.superadminPasswordPolicy": "Az éles környezet superadmin jelszava nem felel meg a beállított jelszószabályzatnak. A jelszószabályzat megkerülésére szolgáló kapcsolók csak éles környezeten kívül érvényesek.",
+  "cli.init.errors.superadminPasswordRequired": "Az éles környezet inicializálásához egyedi superadmin jelszó szükséges az OM_INIT_SUPERADMIN_PASSWORD változón vagy a --password kapcsolón keresztül; a beépített helyőrzők nem engedélyezettek.",
+  "cli.init.messages.interruptedAttemptCleared": "♻️  Egy megszakadt, felhasználókat még nem létrehozó inicializálási kísérlet törölve."
+}

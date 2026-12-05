@@ -1,0 +1,22 @@
+{
+  "progress.actions.cancel": "Mégse",
+  "progress.actions.dismiss": "Elvetés",
+  "progress.actions.retry": "Újrapróbálás",
+  "progress.activeCount": "{count} művelet fut",
+  "progress.errors.alreadyFinished": "A feladat már befejeződött",
+  "progress.errors.cannotCancel": "Ez a feladat nem szakítható meg",
+  "progress.errors.notFound": "A feladat nem található",
+  "progress.eta.hoursMinutes": "Még {hours} ó {minutes} p van hátra",
+  "progress.eta.minutes": "Még {count} p van hátra",
+  "progress.eta.seconds": "Még {count} mp van hátra",
+  "progress.processed": "feldolgozva",
+  "progress.recentlyCancelled": "{count} művelet megszakítva",
+  "progress.recentlyCompleted": "{count} művelet befejeződött",
+  "progress.recentlyFailed": "{count} művelet sikertelen",
+  "progress.status.cancelled": "Megszakítva",
+  "progress.status.completed": "Befejezve",
+  "progress.status.failed": "Sikertelen",
+  "progress.status.pending": "Függőben",
+  "progress.status.running": "Folyamatban",
+  "progress.title": "Folyamatjelző"
+}
