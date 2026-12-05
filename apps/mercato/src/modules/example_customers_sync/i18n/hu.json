@@ -1,0 +1,11 @@
+{
+  "exampleCustomersSync.errors.invalidCursor": "Érvénytelen kurzor.",
+  "exampleCustomersSync.errors.invalidJson": "Érvénytelen JSON-törzs.",
+  "exampleCustomersSync.errors.mappingsLoadFailed": "Nem sikerült betölteni a példa ügyfélszinkronizálás leképezéseit.",
+  "exampleCustomersSync.errors.organizationContextRequired": "Szervezeti kontextus szükséges.",
+  "exampleCustomersSync.errors.organizationScopeMismatch": "A szervezeti hatókör nem egyezik.",
+  "exampleCustomersSync.errors.reconcileEnqueueFailed": "Nem sikerült sorba állítani a példa ügyfélszinkronizálás egyeztetését.",
+  "exampleCustomersSync.errors.tenantScopeMismatch": "A bérlői hatókör nem egyezik.",
+  "exampleCustomersSync.errors.unauthorized": "Nincs jogosultsága",
+  "exampleCustomersSync.errors.validationFailed": "Az ellenőrzés sikertelen"
+}

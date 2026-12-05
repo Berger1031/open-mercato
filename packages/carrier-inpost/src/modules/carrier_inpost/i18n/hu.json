@@ -1,0 +1,19 @@
+{
+  "carrier_inpost.config.action.configureCredentials": "Hitelesítő adatok beállítása",
+  "carrier_inpost.config.credential.apiToken": "API-token (Bearer) — InPost Manager → API → Tokens",
+  "carrier_inpost.config.credential.organizationId": "Szervezetazonosító — az InPost Manager URL-jében a /organizations/ után látható UUID",
+  "carrier_inpost.config.help": "Adja meg az InPost API-tokent és a szervezetazonosítót az integráció hitelesítő adatai között. Elérhető szolgáltatások: Paczkomat csomagautomaták (standard és expressz) és futárszolgálat.",
+  "carrier_inpost.config.requiredCredentials": "Szükséges hitelesítő adatok:",
+  "carrier_inpost.description": "Csomagküldés InPost csomagautomatákon (Paczkomat) és futárszolgálaton keresztül, valós idejű nyomkövetéssel.",
+  "carrier_inpost.feature.configure": "InPost-beállítások konfigurálása",
+  "carrier_inpost.feature.view": "InPost-konfiguráció megtekintése",
+  "carrier_inpost.tabs.settings": "InPost-beállítások",
+  "carrier_inpost.title": "InPost",
+  "carrier_inpost.tracking.errorFetch": "Nem sikerült lekérni a nyomkövetési adatokat",
+  "carrier_inpost.tracking.errorLoadShipments": "Nem sikerült betölteni a szállítmányokat",
+  "carrier_inpost.tracking.loading": "Nyomkövetés betöltése...",
+  "carrier_inpost.tracking.noEvents": "Még nincsenek nyomkövetési események.",
+  "carrier_inpost.tracking.noShipment": "Ehhez a rendeléshez nem található InPost-szállítmány.",
+  "carrier_inpost.tracking.title": "InPost-nyomkövetés",
+  "carrier_inpost.tracking.trackingNumber": "Követési szám"
+}

@@ -1,0 +1,17 @@
+{
+  "auth.acl.modules.cart": "Kosár",
+  "cart.audit.cart.create": "Kosár létrehozása",
+  "cart.audit.lines.add": "Kosártétel hozzáadása",
+  "cart.audit.lines.bulkAdd": "Kosártételek hozzáadása (tömeges)",
+  "cart.audit.lines.remove": "Kosártétel eltávolítása",
+  "cart.audit.merge": "Kosár egyesítése",
+  "cart.errors.busy": "A kosár foglalt. Próbálja újra.",
+  "cart.errors.quantity_invalid": "A mennyiségnek nullánál nagyobbnak, legfeljebb 999999999999.9999 értékűnek kell lennie, és legfeljebb négy tizedesjegyet tartalmazhat.",
+  "cart.errors.store_context_unavailable": "A kosár jelenleg nem érhető el ebben az áruházban",
+  "cart.errors.unexpected": "Váratlan hiba",
+  "cart.warnings.code_no_longer_valid": "Egy korábban alkalmazott kód már nem érvényes",
+  "cart.warnings.line_unavailable": "Ez a tétel már nem érhető el a vevő választékkörében",
+  "cart.warnings.out_of_stock": "Ez a tétel nincs készleten",
+  "cart.warnings.product_unavailable": "Ez a termék nem érhető el a vevő választékkörében",
+  "cart.warnings.quantity_capped": "A kért mennyiség a megengedett maximumra lett korlátozva"
+}

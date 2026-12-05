@@ -1,0 +1,10 @@
+{
+  "assisted_selling.audit.settings.save": "Asszisztált értékesítési beállítások mentése",
+  "assisted_selling.errors.conflict": "Ezt a rekordot időközben valaki más módosította. Töltse be újra, és próbálja ismét.",
+  "assisted_selling.errors.invalidInput": "Érvénytelen bemenet",
+  "assisted_selling.errors.invalid_store_id": "Érvénytelen áruházazonosító",
+  "assisted_selling.errors.load_failed": "Nem sikerült betölteni az asszisztált értékesítési beállításokat.",
+  "assisted_selling.errors.save_failed": "Nem sikerült menteni az asszisztált értékesítési beállításokat.",
+  "assisted_selling.errors.store_not_found": "Az áruház nem található",
+  "assisted_selling.errors.unauthorized": "Nincs jogosultsága"
+}

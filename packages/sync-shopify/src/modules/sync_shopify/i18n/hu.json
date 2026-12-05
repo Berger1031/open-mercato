@@ -1,0 +1,18 @@
+{
+  "sync_shopify.credentials.apiVersion.defaultOption": "{version} (alapértelmezett)",
+  "sync_shopify.credentials.apiVersion.help": "A GraphQL-hez használt Shopify Admin API-verzió. Alapértelmezés: 2026-07.",
+  "sync_shopify.credentials.apiVersion.label": "API-verzió",
+  "sync_shopify.credentials.clientId.help": "Az ügyfél-azonosító a Dev Dashboard alkalmazásbeállításaiból. Engedélyezze a read_products, read_customers és read_orders hatóköröket, majd telepítse az alkalmazást ebbe az áruházba.",
+  "sync_shopify.credentials.clientId.label": "Ügyfél-azonosító (Client ID)",
+  "sync_shopify.credentials.clientSecret.help": "Az ügyféltitok ugyanarról a beállítási oldalról. Az Open Mercato rövid élettartamú Admin API-tokenre cseréli.",
+  "sync_shopify.credentials.clientSecret.label": "Ügyféltitok (Client secret)",
+  "sync_shopify.credentials.shopDomain.help": "A *.myshopify.com gazdagépnév, https:// nélkül.",
+  "sync_shopify.credentials.shopDomain.label": "Áruház domainje",
+  "sync_shopify.credentials.shopDomain.placeholder": "your-store.myshopify.com",
+  "sync_shopify.health.connected": "Csatlakozva: {shopName}",
+  "sync_shopify.health.failed": "A Shopify-kapcsolat sikertelen: {message}",
+  "sync_shopify.health.unknownError": "Ismeretlen Shopify-hiba",
+  "sync_shopify.integration.description": "Shopify-termékek, -ügyfelek és -rendelések importálása az Open Mercatóba.",
+  "sync_shopify.integration.title": "Shopify",
+  "sync_shopify.validation.failed": "A Shopify-ellenőrzés sikertelen"
+}
